@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Project-local Python interpreter (installed by uv)
+.python/
+
+# Analysis cache and outputs
+.cache/
+output/
+
+# Downloaded models
+models/
+
+# Local test media (keep your own audio/video out of git)
+media/
+
+# Benchmark data (downloaded) and results scratch
+benchmarks/data/
+benchmarks/work/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log
+
+# Demo files (made by scripts/demo.py)
+demo/
+
+# Drafts that are not part of the repo (LinkedIn post)
+drafts/

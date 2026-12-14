@@ -1,0 +1,65 @@
+[project]
+name = "audio-ears"
+version = "0.1.0"
+description = "Local MCP server that gives Claude ears: understand speech, tone and emotion in any audio or video, and validate AI voices."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # Core audio handling (step 1)
+    "numpy>=1.26,<2.0",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "pyloudnorm>=0.1.1",
+    # GPU deep learning (used from step 2 on; installed now to check the GPU)
+    "torch==2.5.1",
+    "torchaudio==2.5.1",
+    # Claude connection
+    "mcp>=2.3,<3",
+    # Step 2: speech regions, transcript, speakers
+    "silero-vad>=5.1",
+    "faster-whisper>=1.1.0",
+    "speechbrain>=1.0.2",
+    "scikit-learn>=1.4",
+    # Step 3: emotion (emotion2vec+ via FunASR) and voice measurements
+    "funasr>=1.2",
+    "librosa>=0.10.2",
+    "pyphen>=0.15",
+    # Step 4: voice/music separation and sound events (PANNs CNN14, code in cnn14.py)
+    "demucs>=4.0.1",
+    "torchlibrosa>=0.1.0",
+    "num2words>=0.5.13",
+    "safetensors>=0.8.0",
+]
+# Step 6: num2words (number readings); UTMOS is a TorchScript file loaded with torch.
+# Step 7: safetensors (phoneme model weights, run on torchaudio's wav2vec2) and the CMU dictionary (downloaded).
+# Later steps add: matplotlib.
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+audio-ears = "audio_ears.server:main"
+audio-ears-cli = "audio_ears.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/audio_ears"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchaudio = { index = "pytorch-cu124" }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["models: slow tests that load the AI models (skip with -m 'not models')"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
