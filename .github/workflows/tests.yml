@@ -1,0 +1,30 @@
+name: tests
+
+# Runs the quick tests (no AI models, no GPU) on every push and pull request.
+# The model tests need a GPU and ~5 GB of models, so they run locally: uv run pytest
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quick-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install the project
+        run: uv sync --frozen
+
+      - name: Run the quick tests
+        run: uv run pytest -q -m "not models"

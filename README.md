@@ -1,5 +1,7 @@
 # Claude Ears
 
+[![tests](https://github.com/Fahad-Sajeem/claude-ears/actions/workflows/tests.yml/badge.svg)](https://github.com/Fahad-Sajeem/claude-ears/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Give Claude ears.** Claude can read and see, but it can't listen. Claude Ears is a local MCP server that turns any audio or video file into a timestamped report Claude can reason about: what is said, who says it, and **how** it's said (tone, emotion, emphasis, pace, pauses, music and sounds). It also checks voiceovers and songs before you publish them.
 
 Everything runs on your own computer. No audio is uploaded.
